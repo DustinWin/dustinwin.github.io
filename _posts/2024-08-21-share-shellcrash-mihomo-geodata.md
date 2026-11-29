@@ -131,12 +131,13 @@ proxy-groups:
 
 ---
 
-## 二、 导入路由规则文件和 [CN_IP 文件](https://github.com/DustinWin/geoip)
+## 二、 导入面板、路由规则文件和 [CN_IP 文件](https://github.com/DustinWin/geoip)
 > 路由规则文件和 user.yaml 都属高度定制，牵一发而动全身
 {: .prompt-warning }
 连接 SSH 后执行如下命令：
 
 ```shell
+curl -fL https://ghfast.top/https://github.com/DustinWin/proxy-tools/releases/download/Dashboard/zashboard.tar.gz | tar -zx -C "${CRASHDIR}/ui/"
 curl -fo "${CRASHDIR}/GeoSite.dat" -L https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-geodata/geosite.dat
 curl -fo "${CRASHDIR}/GeoIP.dat" -L https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-geodata/geoip-lite.dat
 curl -fo "${CRASHDIR}/Country.mmdb" -L https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-geodata/Country-lite.mmdb
@@ -152,6 +153,7 @@ log-level: error
 allow-lan: true
 unified-delay: true
 tcp-concurrent: true
+external-ui-url: "https://github.com/Zephyruso/zashboard/archive/gh-pages-cdn-fonts.zip"
 profile: {store-selected: true, store-fake-ip: true}
 
 geodata-mode: true
@@ -257,7 +259,9 @@ dns:
 4. 进入 4) 启动设置 → 6) 自启网络检查 → 1) 是，禁用自启网络检查
 
 ## 六、 访问 Dashboard 面板
-打开 [zashboard](https://github.com/Zephyruso/zashboard) 在线面板地址 <http://board.zash.run.place> 后，直接在 [Clash API](https://sing-boxr.dustinwin.cc.cd/zh/configuration/experimental/clash-api/) 标签里将“主机”修改为 `192.168.31.1`，点击“提交”即可访问 Dashboard 面板
+1. 打开 zashboard 后端地址 <http://miwifi.com:9090/ui/> 可直接通过 [Clash API](https://sing-boxr.dustinwin.cc.cd/zh/configuration/experimental/clash-api/) 的方式访问 Dashboard 面板
+2. 进入设置 → 后端，点开“miwifi.com:9090”下拉列表，点击“管理后端”后再点击“miwifi.com:9090”右边的“编辑”图标，可添加“标签”，最后点击“保存”  
+<img src="/assets/img/share/9090-dashboard.png" alt="面板设置" width="60%" />
 
 > 推荐设置
 {: .prompt-tip }

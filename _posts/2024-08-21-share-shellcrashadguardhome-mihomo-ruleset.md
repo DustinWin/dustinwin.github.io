@@ -244,10 +244,11 @@ proxy-groups:
   - {name: CF 优选节点, type: fallback, use: [🆓 免费订阅], filter: "(?i)(cfip)", hidden: true, icon: "https://github.com/DustinWin/ruleset_geodata/releases/download/icons/cfip.png"}
 ```
 
-## 二、 导入 [CN_IP 文件](https://github.com/DustinWin/geoip)
+## 二、 导入面板和 [CN_IP 文件](https://github.com/DustinWin/geoip)
 连接 SSH 后执行如下命令：
 
 ```shell
+curl -fL https://ghfast.top/https://github.com/DustinWin/proxy-tools/releases/download/Dashboard/zashboard.tar.gz | tar -zx -C "${CRASHDIR}/ui/"
 curl -fo "${CRASHDIR}/cn_ip.txt" -L https://cdn.jsdelivr.net/gh/DustinWin/geoip@ips/cn_ipv4.txt
 curl -fo "${CRASHDIR}/cn_ipv6.txt" -L https://cdn.jsdelivr.net/gh/DustinWin/geoip@ips/cn_ipv6.txt
 ```
@@ -265,6 +266,7 @@ log-level: error
 allow-lan: true
 unified-delay: true
 tcp-concurrent: true
+external-ui-url: "https://github.com/Zephyruso/zashboard/archive/gh-pages-cdn-fonts.zip"
 profile: {store-selected: true, store-fake-ip: true}
 
 hosts:
@@ -430,8 +432,11 @@ EOF
 设置可参考《[全网最详细的解锁 SSH ShellCrash 搭载 mihomo 内核搭配 AdGuard Home 安装和配置教程/AdGuard Home 配置](https://proxy-tutorials.dustinwin.cc.cd/posts/pin-shellcrashadguardhome-mihomo/#2-adguard-home-%E9%85%8D%E7%BD%AE)》
 
 ## 八、 访问面板
-1. 打开 [zashboard](https://github.com/Zephyruso/zashboard) 在线面板地址 <http://board.zash.run.place> 后，直接在 [Clash API](https://sing-boxr.dustinwin.cc.cd/zh/configuration/experimental/clash-api/) 标签里将“主机”修改为 `192.168.31.1`，点击“提交”即可访问 Dashboard 面板
-2. 打开 <http://miwifi.com:3000> 即可访问 AdGuard Home 面板
+1. 打开 zashboard 后端地址 <http://miwifi.com:9090/ui/> 可直接通过 [Clash API](https://sing-boxr.dustinwin.cc.cd/zh/configuration/experimental/clash-api/) 的方式访问 Dashboard 面板
+2. 进入设置 → 后端，点开“miwifi.com:9090”下拉列表，点击“管理后端”后再点击“miwifi.com:9090”右边的“编辑”图标，可添加“标签”，最后点击“保存”  
+<img src="/assets/img/share/9090-dashboard.png" alt="面板设置" width="60%" />
+
+3. 打开 <http://miwifi.com:3000> 即可访问 AdGuard Home 面板
 
 > 推荐设置
 {: .prompt-tip }

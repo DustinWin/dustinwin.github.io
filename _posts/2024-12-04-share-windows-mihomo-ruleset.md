@@ -46,6 +46,8 @@ mixed-port: 7890
 unified-delay: true
 tcp-concurrent: true
 external-controller: 0.0.0.0:9090
+external-ui: ui
+external-ui-url: "https://github.com/Zephyruso/zashboard/archive/gh-pages-misans-only.zip"
 profile: {store-selected: true, store-fake-ip: true}
 
 sniffer:
@@ -64,6 +66,7 @@ tun:
   strict-route: true
 
 hosts:
+  miwifi.com: [192.168.31.1, 127.0.0.1]
   dns.alidns.com: [223.5.5.5, 223.6.6.6, 2400:3200::1, 2400:3200:baba::1]
   doh.pub: [1.12.12.12, 120.53.53.53]
 
@@ -287,6 +290,7 @@ rules:
 
 ```yaml
 hosts:
+  miwifi.com: [192.168.31.1, 127.0.0.1]
   dns.alidns.com: [223.5.5.5, 223.6.6.6, 2400:3200::1, 2400:3200:baba::1]
   doh.pub: [1.12.12.12, 120.53.53.53]
   dns.google: [8.8.8.8, 8.8.4.4, 2001:4860:4860::8888, 2001:4860:4860::8844]
@@ -613,8 +617,6 @@ Windows Registry Editor Version 5.00
   - ➌ 若想开机启动 mihomo，可搜索“Windows 添加任务计划”教程自行添加
 
 ## 四、 访问 Dashboard 面板
-打开 [zashboard](https://github.com/Zephyruso/zashboard) 在线面板地址 <http://board.zash.run.place> 可直接访问 Dashboard 面板
-
-> 推荐设置
-{: .prompt-tip }
-进入 zashboard → 设置 → 后端设置 → 修改后端配置，可设置“标签 (可选)”来快速识别不同设备
+1. 打开 zashboard 后端地址 <http://miwifi.com:9090/ui/> 可直接通过 [Clash API](https://sing-boxr.dustinwin.cc.cd/zh/configuration/experimental/clash-api/) 的方式访问 Dashboard 面板
+2. 进入设置 → 后端，点开“miwifi.com:9090”下拉列表，点击“管理后端”后再点击“miwifi.com:9090”右边的“编辑”图标，可添加“标签”，最后点击“保存”  
+<img src="/assets/img/share/9090-dashboard.png" alt="面板设置" width="60%" />

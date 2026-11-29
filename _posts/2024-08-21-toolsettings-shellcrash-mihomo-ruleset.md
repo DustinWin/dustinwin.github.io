@@ -45,14 +45,8 @@ tags: [Clash, mihomo, ShellCrash, ruleset, rule-set, 基础, Router]
   - ③ 进入 6) 配置文件管理 → 1) mihomo，选择“e) 在线获取此配置文件”，启动服务即可
 
 11. 访问 Dashboard 面板
-  - ① 打开 <http://192.168.31.1:9999/ui/> 后，直接在“[Clash API](https://sing-boxr.dustinwin.cc.cd/zh/configuration/experimental/clash-api/)”标签里将“主机”和“端口”分别修改为 `192.168.31.1` 和 `9999`，点击“提交”即可访问 Dashboard 面板  
-  <img src="/assets/img/tools/192-9999-dashboard.png" alt="设置部分 2" width="60%" />
+  - ① 打开 zashboard 后端地址 <http://192.168.31.1:9999/ui/> 可直接通过 [Clash API](https://sing-boxr.dustinwin.cc.cd/zh/configuration/experimental/clash-api/) 的方式访问 Dashboard 面板
+  - ② 进入设置 → 后端，点开“192.168.31.1:9999”下拉列表，点击“管理后端”后再点击“192.168.31.1:9999”右边的“编辑”图标，可添加“标签”，最后点击“保存”  
+  <img src="/assets/img/tools/192-9999-dashboard.png" alt="面板设置" width="60%" />
 
-  - ② 进入 Dashboard 面板 → 代理 → 代理提供者，点击“转圈”图标，可手动更新节点
-
-## 三、 在线 Dashboard 面板（可选）
-1. 若使用基于 [Chromium 项目](https://www.chromium.org/Home/)开发的浏览器无法访问在线 Dashboard 面板时，以 [Chrome 浏览器](https://www.google.com/chrome/)为例，需要设置该网址域名“允许显示不安全内容”，进入设置 → 隐私和安全 → 网站设置 → 更多内容设置 → 不安全内容（或者直接在地址栏打开 `chrome://settings/content/insecureContent` 进行设置），在“允许显示不安全内容”内添加网址域名 `board.zash.run.place`  
-<img src="/assets/img/tools/chrome-setting-dashboard.png" alt="在线 Dashboard 面板 1" width="60%" />
-
-2. 打开 [zashboard](https://github.com/Zephyruso/zashboard) 在线面板地址 <http://board.zash.run.place> 后，直接在“Clash API”标签里将“主机”和“端口”分别修改为 `192.168.31.1` 和 `9999`，点击“提交”即可访问 Dashboard 面板  
-<img src="/assets/img/tools/192-9999-dashboard.png" alt="在线 Dashboard 面板 2" width="60%" />
+  - ③ 进入 Dashboard 面板 → 代理 → 代理提供者，点击“转圈”图标，可手动更新节点
