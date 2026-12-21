@@ -32,6 +32,10 @@ export url='https://cdn.jsdelivr.net/gh/juewuy/ShellCrash@master' && sh -c "$(cu
 
 ## 二、 导入 [mihomo 内核](https://github.com/MetaCubeX/mihomo)或 [sing-box 内核](https://github.com/SagerNet/sing-box)
 ### 1. 首次导入
+#### ➊ 通过脚本导入（推荐）
+连接 SSH 后执行命令 `sc` 即可打开 ShellCrash 配置脚本，依次进入主菜单 → 9) 更新与支持 → 2) 切换/更新内核文件 → 6) 使用自定义内核 → 9) 自定义内核链接，粘贴内核下载链接如 `https://ghfast.top/https://github.com/DustinWin/proxy-tools/releases/download/mihomo/mihomo-meta-linux-arm64.upx` 并回车，后选择“自定义内核的类型”如“1) Mihomo(Meta)”
+
+#### ➋ 通过命令导入
 连接 SSH 后执行如下命令：
 
 ```shell
@@ -49,9 +53,15 @@ curl -fo /tmp/CrashCore.upx -L https://ghfast.top/https://github.com/DustinWin/p
 curl -fo /tmp/CrashCore.upx -L https://ghfast.top/https://github.com/DustinWin/proxy-tools/releases/download/sing-box/sing-box-testing-linux-arm64.upx && sc
 ```
 
-此时脚本会自动“发现可用的内核文件”，选择 1 加载，后选择对应的内核类型
+此时脚本会自动“发现可用的内核文件”，选择 1 加载，后选择“自定义内核的类型”
 
-### 2. 升级导入（ShellCrash → 9 更新/卸载 → 2 切换内核文件，内核版本不会刷新）
+### 2. 升级导入
+#### ➊ 通过脚本升级（推荐）
+连接 SSH 后执行命令 `sc` 即可打开 ShellCrash 配置脚本，依次进入主菜单 → 9) 更新与支持 → 2) 切换/更新内核文件 → 6) 使用自定义内核，选择“7) 更新当前内核”
+
+#### ➋ 通过命令升级
+- 注：ShellCrash → 9 更新/卸载 → 2 切换内核文件，内核版本不会刷新）
+
 连接 SSH 后执行如下命令：
 
 ```shell
