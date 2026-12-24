@@ -137,7 +137,7 @@ proxy-groups:
 连接 SSH 后执行如下命令：
 
 ```shell
-curl -fL https://ghfast.top/https://github.com/DustinWin/proxy-tools/releases/download/Dashboard/zashboard.tar.gz | tar -zx -C "${CRASHDIR}/ui/"
+curl -fL https://gh-proxy.com/https://github.com/DustinWin/proxy-tools/releases/download/Dashboard/zashboard.tar.gz | tar -zx -C "${CRASHDIR}/ui/"
 curl -fo "${CRASHDIR}/GeoSite.dat" -L https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-geodata/geosite.dat
 curl -fo "${CRASHDIR}/GeoIP.dat" -L https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-geodata/geoip-lite.dat
 curl -fo "${CRASHDIR}/Country.mmdb" -L https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-geodata/Country-lite.mmdb

@@ -14,7 +14,7 @@ tags: [sing-box, sing-boxr, ShellCrash, ruleset, rule_set, 基础, Router]
 ## 一、 添加定时任务
 1. 连接 SSH 后执行命令 `vi "${CRASHDIR}/configs/task/task.user"`，按一下 Ins 键（Insert 键），粘贴（快捷键 Ctrl+Shift+V）如下内容：
 ```shell
-201#curl -fo "${CRASHDIR}/cn_ip.txt" -L https://ghfast.top/https://github.com/DustinWin/geoip/releases/download/ips/cn_ipv4.txt && curl -fo "${CRASHDIR}/cn_ipv6.txt" -L https://ghfast.top/https://github.com/DustinWin/geoip/releases/download/ips/cn_ipv6.txt >/dev/null 2>&1#更新CN_IP文件
+201#\. "$CRASHDIR/libs/web_get.sh" && webget "${CRASHDIR}/cn_ip.txt" https://github.com/DustinWin/geoip/releases/download/ips/cn_ipv4.txt && webget "${CRASHDIR}/cn_ipv6.txt" https://github.com/DustinWin/geoip/releases/download/ips/cn_ipv6.txt >/dev/null 2>&1#更新CN_IP文件
 ```
 2. 按一下 Esc 键（退出键），输入英文冒号 `:`，继续输入 `wq` 并回车
 3. 执行 `sc`，进入 [ShellCrash](https://github.com/juewuy/ShellCrash) 配置脚本 → 5) 自动任务 → 1) 添加自动任务，选择“8) 自动更新内核”和末尾处添加的定时任务，输入对应的数字并回车后可设置执行条件  
@@ -37,7 +37,7 @@ tags: [sing-box, sing-boxr, ShellCrash, ruleset, rule_set, 基础, Router]
 5. 进入主菜单 → 5) 自动任务 → 1) 添加自动任务，选择 8) 自动更新内核，回车后可设置执行条件
 6. 进入主菜单 → 8) 工具与优化，选择“6) 小米设备软固化 SSH”（无需输入需要还原的 SSH 密码）
 7. 进入 8) 工具与优化 → 8) 小米设备Tun模块修复，选择“1) 我已知晓，出现问题会自行承担！”
-8. 进入主菜单 → 9) 更新与支持 → 2) 切换/更新内核文件 → 6) 使用自定义内核 → 9) 自定义内核链接，输入 [sing-boxr 内核](https://github.com/reF1nd/sing-box)下载链接 `https://ghfast.top/https://github.com/DustinWin/proxy-tools/releases/download/sing-box/sing-box-ref1nd-stable-linux-arm64.upx` 并回车，选择“2) Singbox-reF1nd”
+8. 进入主菜单 → 9) 更新与支持 → 2) 切换/更新内核文件 → 6) 使用自定义内核 → 9) 自定义内核链接，输入 [sing-boxr 内核](https://github.com/reF1nd/sing-box)下载链接 `https://gh-proxy.com/https://github.com/DustinWin/proxy-tools/releases/download/sing-box/sing-box-ref1nd-stable-linux-arm64.upx` 并回车，选择“2) Singbox-reF1nd”
 9. 进入 9) 更新与支持 → 4) 安装/更新本地Dashboard面板，推荐安装“1) 安装 zashboard 面板”
 10. 导入配置文件
   - ① 进入主菜单 → 6) 配置文件管理 → a) 添加提供者 → 1) 设置名称或代号，如输入“sing-boxr”；后进入 2) 设置链接或路径，粘贴《[生成带有自定义出站和规则的 sing-boxr 配置文件直链-ruleset 方案](https://proxy-tutorials.dustinwin.cc.cd/posts/link-singboxr-ruleset)》中生成的 .yaml 配置文件直链，选择“a) 保存此提供者”
